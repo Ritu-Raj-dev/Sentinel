@@ -1,0 +1,294 @@
+{
+  "dimensions": {
+    "rows": 2400,
+    "feature_count": 22
+  },
+  "is_synthetic_demo": true,
+  "feature_dtypes": {
+    "destination_port": "float64",
+    "flow_duration": "float64",
+    "total_fwd_packets": "float64",
+    "total_backward_packets": "float64",
+    "total_length_of_fwd_packets": "float64",
+    "total_length_of_bwd_packets": "float64",
+    "fwd_packet_length_max": "float64",
+    "fwd_packet_length_mean": "float64",
+    "bwd_packet_length_max": "float64",
+    "bwd_packet_length_mean": "float64",
+    "flow_bytes_s": "float64",
+    "flow_packets_s": "float64",
+    "flow_iat_mean": "float64",
+    "flow_iat_std": "float64",
+    "fwd_iat_total": "float64",
+    "bwd_iat_total": "float64",
+    "syn_flag_count": "float64",
+    "rst_flag_count": "float64",
+    "psh_flag_count": "float64",
+    "ack_flag_count": "float64",
+    "init_win_bytes_forward": "float64",
+    "packet_length_variance": "float64"
+  },
+  "missing_values": {},
+  "infinite_values": {},
+  "canonical_class_distribution": {
+    "BENIGN": 1320,
+    "DoS": 336,
+    "DDoS": 264,
+    "PortScan": 192,
+    "Brute Force": 120,
+    "Botnet": 96,
+    "Web Attack": 72
+  },
+  "binary_class_distribution": {
+    "BENIGN": 1320,
+    "ATTACK": 1080
+  },
+  "imbalance_ratio": 18.33,
+  "top_preliminary_features": [
+    {
+      "feature": "bwd_packet_length_max",
+      "importance": 0.179504
+    },
+    {
+      "feature": "bwd_packet_length_mean",
+      "importance": 0.132385
+    },
+    {
+      "feature": "psh_flag_count",
+      "importance": 0.124273
+    },
+    {
+      "feature": "total_length_of_bwd_packets",
+      "importance": 0.093133
+    },
+    {
+      "feature": "total_length_of_fwd_packets",
+      "importance": 0.088862
+    },
+    {
+      "feature": "total_fwd_packets",
+      "importance": 0.087861
+    },
+    {
+      "feature": "packet_length_variance",
+      "importance": 0.060903
+    },
+    {
+      "feature": "fwd_packet_length_max",
+      "importance": 0.053488
+    },
+    {
+      "feature": "fwd_packet_length_mean",
+      "importance": 0.048178
+    },
+    {
+      "feature": "total_backward_packets",
+      "importance": 0.03246
+    },
+    {
+      "feature": "syn_flag_count",
+      "importance": 0.030666
+    },
+    {
+      "feature": "ack_flag_count",
+      "importance": 0.01955
+    },
+    {
+      "feature": "init_win_bytes_forward",
+      "importance": 0.018114
+    },
+    {
+      "feature": "bwd_iat_total",
+      "importance": 0.006236
+    },
+    {
+      "feature": "fwd_iat_total",
+      "importance": 0.005156
+    }
+  ],
+  "summary_statistics": {
+    "destination_port": {
+      "count": 2400.0,
+      "mean": 3992.8804,
+      "std": 10493.4227,
+      "min": 22.0,
+      "50%": 80.0,
+      "max": 64806.0
+    },
+    "flow_duration": {
+      "count": 2400.0,
+      "mean": 35397.9258,
+      "std": 53820.3306,
+      "min": 50.85,
+      "50%": 14342.78,
+      "max": 500438.26
+    },
+    "total_fwd_packets": {
+      "count": 2400.0,
+      "mean": 26.8804,
+      "std": 33.4724,
+      "min": 1.0,
+      "50%": 16.0,
+      "max": 179.0
+    },
+    "total_backward_packets": {
+      "count": 2400.0,
+      "mean": 9.2829,
+      "std": 7.4017,
+      "min": 0.0,
+      "50%": 7.0,
+      "max": 37.0
+    },
+    "total_length_of_fwd_packets": {
+      "count": 2400.0,
+      "mean": 5379.9552,
+      "std": 7894.5837,
+      "min": 40.05,
+      "50%": 2334.195,
+      "max": 47211.15
+    },
+    "total_length_of_bwd_packets": {
+      "count": 2400.0,
+      "mean": 2969.197,
+      "std": 3021.9796,
+      "min": 0.0,
+      "50%": 2154.735,
+      "max": 13538.79
+    },
+    "fwd_packet_length_max": {
+      "count": 2400.0,
+      "mean": 520.2784,
+      "std": 336.4713,
+      "min": 40.06,
+      "50%": 490.95,
+      "max": 1454.9
+    },
+    "fwd_packet_length_mean": {
+      "count": 2400.0,
+      "mean": 187.1762,
+      "std": 158.521,
+      "min": 40.0486,
+      "50%": 136.4714,
+      "max": 749.8407
+    },
+    "bwd_packet_length_max": {
+      "count": 2400.0,
+      "mean": 598.3283,
+      "std": 440.921,
+      "min": 0.28,
+      "50%": 545.925,
+      "max": 1458.06
+    },
+    "bwd_packet_length_mean": {
+      "count": 2400.0,
+      "mean": 256.7725,
+      "std": 193.3839,
+      "min": 0.0,
+      "50%": 203.24,
+      "max": 649.8489
+    },
+    "flow_bytes_s": {
+      "count": 2400.0,
+      "mean": 886894.0758,
+      "std": 1546161.8234,
+      "min": 3601.0913,
+      "50%": 360512.0323,
+      "max": 26687230.6456
+    },
+    "flow_packets_s": {
+      "count": 2400.0,
+      "mean": 6133.6664,
+      "std": 13780.4089,
+      "min": 19.9825,
+      "50%": 1683.2749,
+      "max": 199238.8675
+    },
+    "flow_iat_mean": {
+      "count": 2400.0,
+      "mean": 1444.8642,
+      "std": 2518.1182,
+      "min": 5.0499,
+      "50%": 658.3228,
+      "max": 55604.2514
+    },
+    "flow_iat_std": {
+      "count": 2400.0,
+      "mean": 837.0517,
+      "std": 1527.4852,
+      "min": 2.15,
+      "50%": 352.9898,
+      "max": 25686.4987
+    },
+    "fwd_iat_total": {
+      "count": 2400.0,
+      "mean": 26727.222,
+      "std": 41638.2003,
+      "min": 35.71,
+      "50%": 10536.065,
+      "max": 469020.03
+    },
+    "bwd_iat_total": {
+      "count": 2400.0,
+      "mean": 19147.0014,
+      "std": 31050.2762,
+      "min": 19.32,
+      "50%": 7305.305,
+      "max": 338029.86
+    },
+    "syn_flag_count": {
+      "count": 2400.0,
+      "mean": 1.9254,
+      "std": 3.3297,
+      "min": 0.0,
+      "50%": 1.0,
+      "max": 17.0
+    },
+    "rst_flag_count": {
+      "count": 2400.0,
+      "mean": 0.3721,
+      "std": 0.6127,
+      "min": 0.0,
+      "50%": 0.0,
+      "max": 2.0
+    },
+    "psh_flag_count": {
+      "count": 2400.0,
+      "mean": 3.9433,
+      "std": 3.4261,
+      "min": 0.0,
+      "50%": 3.0,
+      "max": 15.0
+    },
+    "ack_flag_count": {
+      "count": 2400.0,
+      "mean": 9.3967,
+      "std": 6.7779,
+      "min": 0.0,
+      "50%": 9.0,
+      "max": 29.0
+    },
+    "init_win_bytes_forward": {
+      "count": 2400.0,
+      "mean": 29768.7808,
+      "std": 25128.594,
+      "min": 512.0,
+      "50%": 29200.0,
+      "max": 65535.0
+    },
+    "packet_length_variance": {
+      "count": 2400.0,
+      "mean": 95461.8515,
+      "std": 99904.2765,
+      "min": 0.0005,
+      "50%": 63704.5133,
+      "max": 462257.9131
+    }
+  },
+  "generated_figures": [
+    "class_distribution.png",
+    "missing_values.png",
+    "correlation_matrix.png",
+    "feature_distributions.png",
+    "eda_feature_importance.png"
+  ]
+}

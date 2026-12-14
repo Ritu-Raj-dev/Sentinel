@@ -1,0 +1,872 @@
+{
+  "model_version": "binary-random_forest-20261214",
+  "selected_model": "random_forest",
+  "mode": "binary",
+  "trained_at": "2026-12-14T13:42:18.916993+00:00",
+  "random_state": 42,
+  "is_synthetic_demo": true,
+  "dataset_fingerprint": "6f2d8a8714b58ef4",
+  "dataset_sources": [
+    "demo_cicids_flows.csv"
+  ],
+  "dataset_rows_cleaned": 2400,
+  "deduplicated_rows_removed": 0,
+  "split_strategy": "Chronological (time-aware) split after exact deduplication.",
+  "split_sizes": {
+    "train": 1632,
+    "validation": 288,
+    "test": 480
+  },
+  "class_names": [
+    "ATTACK",
+    "BENIGN"
+  ],
+  "feature_count": 22,
+  "feature_schema": [
+    {
+      "name": "destination_port",
+      "label": "Destination Port",
+      "description": "Target TCP/UDP port number on the destination host.",
+      "unit": "port",
+      "dtype": "float64",
+      "default_value": 80.0,
+      "train_min": 22.0,
+      "train_max": 64670.0
+    },
+    {
+      "name": "flow_duration",
+      "label": "Flow Duration",
+      "description": "Total duration of the network flow in microseconds.",
+      "unit": "us",
+      "dtype": "float64",
+      "default_value": 13874.93,
+      "train_min": 50.85,
+      "train_max": 500438.26
+    },
+    {
+      "name": "total_fwd_packets",
+      "label": "Total Forward Packets",
+      "description": "Number of packets sent in the forward direction (source to destination).",
+      "unit": "packets",
+      "dtype": "float64",
+      "default_value": 16.0,
+      "train_min": 1.0,
+      "train_max": 179.0
+    },
+    {
+      "name": "total_backward_packets",
+      "label": "Total Backward Packets",
+      "description": "Number of packets sent in the backward direction (destination to source).",
+      "unit": "packets",
+      "dtype": "float64",
+      "default_value": 7.0,
+      "train_min": 0.0,
+      "train_max": 37.0
+    },
+    {
+      "name": "total_length_of_fwd_packets",
+      "label": "Total Length of Fwd Packets",
+      "description": "Total payload/packet bytes transmitted in the forward direction.",
+      "unit": "bytes",
+      "dtype": "float64",
+      "default_value": 2287.87,
+      "train_min": 40.05,
+      "train_max": 47211.15
+    },
+    {
+      "name": "total_length_of_bwd_packets",
+      "label": "Total Length of Bwd Packets",
+      "description": "Total payload/packet bytes transmitted in the backward direction.",
+      "unit": "bytes",
+      "dtype": "float64",
+      "default_value": 2200.735,
+      "train_min": 0.0,
+      "train_max": 13538.79
+    },
+    {
+      "name": "fwd_packet_length_max",
+      "label": "Fwd Packet Length Max",
+      "description": "Maximum size of a packet observed in the forward direction.",
+      "unit": "bytes",
+      "dtype": "float64",
+      "default_value": 482.6,
+      "train_min": 40.14,
+      "train_max": 1454.54
+    },
+    {
+      "name": "fwd_packet_length_mean",
+      "label": "Fwd Packet Length Mean",
+      "description": "Mean size of packets in the forward direction.",
+      "unit": "bytes",
+      "dtype": "float64",
+      "default_value": 135.3791,
+      "train_min": 40.0486,
+      "train_max": 749.8407
+    },
+    {
+      "name": "bwd_packet_length_max",
+      "label": "Bwd Packet Length Max",
+      "description": "Maximum size of a packet observed in the backward direction.",
+      "unit": "bytes",
+      "dtype": "float64",
+      "default_value": 572.515,
+      "train_min": 0.28,
+      "train_max": 1457.31
+    },
+    {
+      "name": "bwd_packet_length_mean",
+      "label": "Bwd Packet Length Mean",
+      "description": "Mean size of packets in the backward direction.",
+      "unit": "bytes",
+      "dtype": "float64",
+      "default_value": 206.661,
+      "train_min": 0.0,
+      "train_max": 649.8489
+    },
+    {
+      "name": "flow_bytes_s",
+      "label": "Flow Bytes/s",
+      "description": "Throughput rate of flow bytes transferred per second.",
+      "unit": "bytes/s",
+      "dtype": "float64",
+      "default_value": 371700.9664,
+      "train_min": 3623.9739,
+      "train_max": 15718285.9464
+    },
+    {
+      "name": "flow_packets_s",
+      "label": "Flow Packets/s",
+      "description": "Rate of packets transferred per second across the flow.",
+      "unit": "packets/s",
+      "dtype": "float64",
+      "default_value": 1752.4912,
+      "train_min": 19.9825,
+      "train_max": 126504.1816
+    },
+    {
+      "name": "flow_iat_mean",
+      "label": "Flow IAT Mean",
+      "description": "Mean inter-arrival time between consecutive packets in the flow.",
+      "unit": "us",
+      "dtype": "float64",
+      "default_value": 629.6211,
+      "train_min": 7.9569,
+      "train_max": 55604.2514
+    },
+    {
+      "name": "flow_iat_std",
+      "label": "Flow IAT Std",
+      "description": "Standard deviation of inter-arrival time between packets.",
+      "unit": "us",
+      "dtype": "float64",
+      "default_value": 340.0844,
+      "train_min": 2.8323,
+      "train_max": 25686.4987
+    },
+    {
+      "name": "fwd_iat_total",
+      "label": "Fwd IAT Total",
+      "description": "Total inter-arrival time between forward packets.",
+      "unit": "us",
+      "dtype": "float64",
+      "default_value": 10019.04,
+      "train_min": 35.71,
+      "train_max": 469020.03
+    },
+    {
+      "name": "bwd_iat_total",
+      "label": "Bwd IAT Total",
+      "description": "Total inter-arrival time between backward packets.",
+      "unit": "us",
+      "dtype": "float64",
+      "default_value": 7112.04,
+      "train_min": 21.94,
+      "train_max": 338029.86
+    },
+    {
+      "name": "syn_flag_count",
+      "label": "SYN Flag Count",
+      "description": "Count of TCP packets with the SYN flag set (connection initiation).",
+      "unit": "count",
+      "dtype": "float64",
+      "default_value": 1.0,
+      "train_min": 0.0,
+      "train_max": 17.0
+    },
+    {
+      "name": "rst_flag_count",
+      "label": "RST Flag Count",
+      "description": "Count of TCP packets with the RST flag set (connection reset).",
+      "unit": "count",
+      "dtype": "float64",
+      "default_value": 0.0,
+      "train_min": 0.0,
+      "train_max": 2.0
+    },
+    {
+      "name": "psh_flag_count",
+      "label": "PSH Flag Count",
+      "description": "Count of TCP packets with the PSH flag set (immediate push).",
+      "unit": "count",
+      "dtype": "float64",
+      "default_value": 3.0,
+      "train_min": 0.0,
+      "train_max": 15.0
+    },
+    {
+      "name": "ack_flag_count",
+      "label": "ACK Flag Count",
+      "description": "Count of TCP packets with the ACK flag set.",
+      "unit": "count",
+      "dtype": "float64",
+      "default_value": 9.0,
+      "train_min": 0.0,
+      "train_max": 29.0
+    },
+    {
+      "name": "init_win_bytes_forward",
+      "label": "Init Win Bytes Forward",
+      "description": "Initial TCP window size advertised in the forward direction.",
+      "unit": "bytes",
+      "dtype": "float64",
+      "default_value": 29200.0,
+      "train_min": 512.0,
+      "train_max": 65535.0
+    },
+    {
+      "name": "packet_length_variance",
+      "label": "Packet Length Variance",
+      "description": "Statistical variance of packet lengths across the entire flow.",
+      "unit": "bytes^2",
+      "dtype": "float64",
+      "default_value": 65334.2477,
+      "train_min": 0.0005,
+      "train_max": 445157.0153
+    }
+  ],
+  "selection_criterion": "0.50 * Macro-F1 + 0.30 * Recall + 0.20 * (1 - False Positive Rate) on validation split",
+  "validation_comparison": [
+    {
+      "model_name": "logistic_regression",
+      "accuracy": 0.9792,
+      "precision": 0.9756,
+      "recall": 0.9756,
+      "f1_score": 0.9756,
+      "macro_f1": 0.9787,
+      "weighted_f1": 0.9792,
+      "roc_auc": 0.9901,
+      "pr_auc": 0.9934,
+      "false_positive_rate": 0.0182,
+      "false_negative_rate": 0.0244,
+      "selection_score": 0.9784
+    },
+    {
+      "model_name": "random_forest",
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0,
+      "selection_score": 1.0
+    },
+    {
+      "model_name": "xgboost",
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0,
+      "selection_score": 1.0
+    }
+  ],
+  "test_evaluation": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "macro_f1": 1.0,
+    "weighted_f1": 1.0,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0,
+    "confusion_matrix": [
+      [
+        231,
+        0
+      ],
+      [
+        0,
+        249
+      ]
+    ],
+    "class_names": [
+      "ATTACK",
+      "BENIGN"
+    ],
+    "per_class": {
+      "ATTACK": {
+        "support": 231,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0
+      },
+      "BENIGN": {
+        "support": 249,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0
+      }
+    },
+    "classification_report_text": "              precision    recall  f1-score   support\n\n      ATTACK       1.00      1.00      1.00       231\n      BENIGN       1.00      1.00      1.00       249\n\n    accuracy                           1.00       480\n   macro avg       1.00      1.00      1.00       480\nweighted avg       1.00      1.00      1.00       480\n",
+    "selection_score": 1.0,
+    "roc_curve_points": [
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.6277
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.632
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.658
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.7229
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.7316
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.7403
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.7576
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.7662
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.7835
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.7879
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.7965
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.8268
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.8355
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.8485
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.8571
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.8745
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.8831
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.8874
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.8961
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.1124,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.1205,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.1245,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.1325,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.2129,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.2209,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.2289,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.245,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.249,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.2651,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.2771,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.2892,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.2932,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.3012,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.3052,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.3213,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.3293,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.4096,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.4177,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.4217,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.4418,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.498,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.506,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.5422,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.5462,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.5582,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.5663,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      }
+    ],
+    "pr_curve_points": [
+      {
+        "recall": 1.0,
+        "precision": 0.4813
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.6243
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.6471
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.6875
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.738
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.7524
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.7624
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.7752
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.7884
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.8049
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.8163
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.825
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.8339
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.8431
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.8524
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.8619
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.8717
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.8851
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.8988
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.9094
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.9203
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.9315
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.9429
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.9545
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.9665
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.9788
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.9914
+      },
+      {
+        "recall": 0.9957,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.9827,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.9697,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.9567,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.9437,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.9307,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.9177,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.9048,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.8874,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.8701,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.8571,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.8268,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.8139,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.8009,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.7835,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.7576,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.7316,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.645,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.0,
+        "precision": 1.0
+      }
+    ]
+  },
+  "global_explanation": {
+    "method": "shap",
+    "explainer_type": "TreeExplainer",
+    "is_shap": true,
+    "sample_size": 250,
+    "top_features": [
+      {
+        "feature": "bwd_packet_length_max",
+        "mean_abs_shap": 0.116914,
+        "normalized_importance": 0.208112,
+        "mean_signed_shap": 0.01269
+      },
+      {
+        "feature": "bwd_packet_length_mean",
+        "mean_abs_shap": 0.071846,
+        "normalized_importance": 0.127889,
+        "mean_signed_shap": -0.002247
+      },
+      {
+        "feature": "total_length_of_fwd_packets",
+        "mean_abs_shap": 0.055244,
+        "normalized_importance": 0.098337,
+        "mean_signed_shap": 0.006994
+      },
+      {
+        "feature": "psh_flag_count",
+        "mean_abs_shap": 0.05396,
+        "normalized_importance": 0.096052,
+        "mean_signed_shap": 0.001365
+      },
+      {
+        "feature": "total_fwd_packets",
+        "mean_abs_shap": 0.049276,
+        "normalized_importance": 0.087714,
+        "mean_signed_shap": -0.007298
+      },
+      {
+        "feature": "total_length_of_bwd_packets",
+        "mean_abs_shap": 0.042844,
+        "normalized_importance": 0.076265,
+        "mean_signed_shap": 0.00306
+      },
+      {
+        "feature": "fwd_packet_length_mean",
+        "mean_abs_shap": 0.038076,
+        "normalized_importance": 0.067778,
+        "mean_signed_shap": 0.005145
+      },
+      {
+        "feature": "packet_length_variance",
+        "mean_abs_shap": 0.034445,
+        "normalized_importance": 0.061314,
+        "mean_signed_shap": 0.005774
+      },
+      {
+        "feature": "syn_flag_count",
+        "mean_abs_shap": 0.020701,
+        "normalized_importance": 0.036848,
+        "mean_signed_shap": -0.004273
+      },
+      {
+        "feature": "fwd_packet_length_max",
+        "mean_abs_shap": 0.017946,
+        "normalized_importance": 0.031945,
+        "mean_signed_shap": -0.001499
+      },
+      {
+        "feature": "total_backward_packets",
+        "mean_abs_shap": 0.014144,
+        "normalized_importance": 0.025177,
+        "mean_signed_shap": -0.004982
+      },
+      {
+        "feature": "init_win_bytes_forward",
+        "mean_abs_shap": 0.01159,
+        "normalized_importance": 0.020631,
+        "mean_signed_shap": -0.002847
+      },
+      {
+        "feature": "ack_flag_count",
+        "mean_abs_shap": 0.009896,
+        "normalized_importance": 0.017616,
+        "mean_signed_shap": 0.000273
+      },
+      {
+        "feature": "flow_duration",
+        "mean_abs_shap": 0.008198,
+        "normalized_importance": 0.014594,
+        "mean_signed_shap": -0.001462
+      },
+      {
+        "feature": "bwd_iat_total",
+        "mean_abs_shap": 0.005498,
+        "normalized_importance": 0.009786,
+        "mean_signed_shap": -0.001563
+      },
+      {
+        "feature": "fwd_iat_total",
+        "mean_abs_shap": 0.004417,
+        "normalized_importance": 0.007862,
+        "mean_signed_shap": -0.001818
+      },
+      {
+        "feature": "flow_bytes_s",
+        "mean_abs_shap": 0.002053,
+        "normalized_importance": 0.003655,
+        "mean_signed_shap": -6.7e-05
+      },
+      {
+        "feature": "flow_packets_s",
+        "mean_abs_shap": 0.00144,
+        "normalized_importance": 0.002563,
+        "mean_signed_shap": 0.000474
+      },
+      {
+        "feature": "destination_port",
+        "mean_abs_shap": 0.001394,
+        "normalized_importance": 0.002481,
+        "mean_signed_shap": -0.00044
+      },
+      {
+        "feature": "flow_iat_mean",
+        "mean_abs_shap": 0.00077,
+        "normalized_importance": 0.001371,
+        "mean_signed_shap": 2.2e-05
+      },
+      {
+        "feature": "rst_flag_count",
+        "mean_abs_shap": 0.000616,
+        "normalized_importance": 0.001097,
+        "mean_signed_shap": -0.000134
+      },
+      {
+        "feature": "flow_iat_std",
+        "mean_abs_shap": 0.000514,
+        "normalized_importance": 0.000915,
+        "mean_signed_shap": -4e-06
+      }
+    ],
+    "summary_figure": "binary_shap_summary.png",
+    "disclaimer": "Feature importance and SHAP attributions reflect how the trained model relies on input features for predictions; they indicate statistical model behavior, not causal proof."
+  },
+  "figures": {
+    "confusion_matrix": "binary_random_forest_confusion_matrix.png",
+    "roc_curve": "binary_random_forest_roc_curve.png",
+    "pr_curve": "binary_random_forest_pr_curve.png",
+    "comparison": "binary_model_comparison.png"
+  },
+  "artifact_file": "sentinel_binary_model.joblib",
+  "persistence_verified": true
+}

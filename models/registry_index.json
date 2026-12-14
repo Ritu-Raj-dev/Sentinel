@@ -1,0 +1,9 @@
+{
+  "default_mode": "binary",
+  "is_synthetic_demo": true,
+  "available_modes": [
+    "binary",
+    "multiclass"
+  ],
+  "updated_at": "2026-12-14T13:42:20.514660+00:00"
+}
